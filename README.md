@@ -2,6 +2,8 @@
 
 Aplicación web para inventario electrónico y listas de materiales de proyectos. Implementada con Java 21, Maven/WAR, Tomcat 10.1, Servlets Jakarta, JDBC puro, HikariCP, Jackson, MySQL 8 y una interfaz HTML/CSS/JavaScript nativa.
 
+Enlace de github: https://github.com/Yori-Martinez/electrolab
+
 ## Puesta en marcha con Docker Compose
 
 Requisitos: Docker Engine y el plugin Docker Compose.

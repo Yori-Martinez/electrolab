@@ -32,5 +32,5 @@ Al levantar todo con `docker compose up --build -d`, los contenedores `db` y `ph
 
 1. **Diagnóstico:** revisando `docker inspect` vi que el healthcheck de `app` fallaba con `curl: (22) 404`. En los logs generales de Tomcat aparecía `One or more listeners failed to start`, así que miré el log interno del contenedor (`/usr/local/tomcat/logs/localhost*.log`) y encontré la causa real: `AppContextListener` lanzaba `java.sql.SQLException: No suitable driver` al crear el `HikariDataSource` en `DatabaseConfig.java`.
 2. **Solución:** dentro de Tomcat, HikariCP no detectaba automáticamente el driver de MySQL solo con la URL JDBC. Edité manualmente `src/main/java/com/electrolab/config/DatabaseConfig.java` para registrar el driver de forma explícita:
-   ```java
+   ```java[README.md](README.md)
    config.setDriverClassName("com.mysql.cj.jdbc.Driver");
